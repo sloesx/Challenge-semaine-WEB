@@ -1,5 +1,5 @@
 <body>
-    <header class="p-3 mb-3 border-bottom">
+    <header class="p-3 mb-3 header-noel">
         <div class="container">
             <div class="d-flex flex-wrap align-items-center justify-content-center lg:justify-content-start"><a href="/"
                     class="d-flex align-items-center mb-2 lg:mb-0 theme-inverse text-decoration-none"><svg
@@ -7,9 +7,9 @@
                         <use href="#bootstrap"></use>
                     </svg></a>
                 <ul class="nav col-12 lg:col-auto lg:me-auto mb-2 justify-content-center md:mb-0">
-                    <li><a href="#" class="nav-link px-2 theme-secondary">Accueil</a></li>
-                    <li><a href="/jouets.php" class="nav-link px-2 theme-inverse">Jouets</a></li>
-                    <li><a href="/lettre.php" class="nav-link px-2 theme-inverse">Lettre</a></li>
+                    <li><a href="index.php" class="nav-link px-2 theme-secondary">Accueil</a></li>
+                    <li><a href="jouets.php" class="nav-link px-2 theme-inverse">Jouets</a></li>
+                    <li><a href="lettre.php" class="nav-link px-2 theme-inverse">Lettre</a></li>
                 </ul>
                 <div class="text-end">
                     <a class="d-block theme-inverse text-decoration-none" href="#" role="button" data-bs-toggle="menu"
