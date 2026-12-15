@@ -32,8 +32,8 @@
                 </a>
                 <div class="menu">
                     <a class="menu-item" href="#">Profile</a>
-                    <hr class="menu-divider"><a class="menu-item" href="connection.php">Se connecter</a>
-                    <hr class="menu-divider"><a class="menu-item" href="connection.php">Se déconnecter</a>
+                    <hr class="menu-divider"><a class="menu-item" href="connexion.php">Se connecter</a>
+                    <hr class="menu-divider"><a class="menu-item" href="index.php">Se déconnecter</a>
                 </div>
             </div>
         </div>
