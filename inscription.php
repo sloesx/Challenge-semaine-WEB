@@ -44,6 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([$nom, $prenom, $email, $mdp_chiffre, $adresse_postale, $complement_adresse, $code_postal, $ville, $pays, $telephone]);
             $pdo = null;
+            $to = $email;
+            $subject = "Bienvenue sur notre site! Inscription confirmée";
+            $message = "Bonjour " . $prenom . ",\n\n";
+            mail($to, $subject, $message, $headers);
             $_SESSION['parent_email'] = $email;
             $_SESSION['parent_prenom'] = $prenom;
             $_SESSION['succes'] = "Bienvenue " . htmlspecialchars($prenom) . ". Inscription confirmée !";
