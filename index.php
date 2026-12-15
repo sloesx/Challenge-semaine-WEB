@@ -25,8 +25,19 @@
 
     <p>test</p>
 
+<header class="bg-light p-5 text-center">
+    <h1>Bienvenue !<?php if (isset($_SESSION['client_prenom'])) {
+        echo ", " . htmlspecialchars($_SESSION['client_prenom']);
+    } ?>
+    </h1>
+    <p></p>
+</header>
 
+<<<<<<< HEAD
     <?php include('config/footer.php'); ?>
 </body>
 
 </html>
+=======
+<?php include('config/footer.php'); ?>
+>>>>>>> c54d750f4e9ad5680fc8b30a2998285bf96d0cf9
