@@ -14,7 +14,8 @@
                 <div class="text-end">
                     <a class="d-block theme-inverse text-decoration-none" href="#" role="button" data-bs-toggle="menu"
                         aria-expanded="false">
-                        <img src="./img/default_pfp.png" alt="mdo" width="32" height="32" class="rounded-circle">
+                        <img src="./img/icones/png/default_pfp.png" alt="mdo" width="32" height="32"
+                            class="rounded-circle">
                     </a>
                     <div class="menu">
                         <a class="menu-item" href="#">Profile</a>
