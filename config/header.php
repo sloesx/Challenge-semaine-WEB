@@ -31,7 +31,7 @@
                         <li>
                             <hr class="dropdown-divider">
                         </li>
-                        <li><a class="dropdown-item" href="connection.php">Se connecter</a></li>
+                        <li><a class="dropdown-item" href="connexion.php">Se connecter</a></li>
                         <li><a class="dropdown-item" href="deconnexion.php">Se déconnecter</a></li>
                     </ul>
                 </div>

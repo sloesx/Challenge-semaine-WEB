@@ -1,3 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="css/header.css" />
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>Connexion parent</title>
+</head>
+<body class="bg-lime">
+    <?php include 'config/header.php'; ?>
 <div class="modal modal-sheet position-static d-block bg-dark p-4 py-md-5" tabindex="-1" role="dialog"
         id="modalSignin">
         <div class="modal-dialog">
@@ -30,3 +44,7 @@
             </div>
         </div>
     </div>
+    <?php include 'config/footer.php'; ?>
+</body>
+
+</html>
