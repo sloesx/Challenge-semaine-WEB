@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$dbname = 'ecom';
+$dbname = 'challenge_noel';
 $username = 'root';
 $password = '';
 try {

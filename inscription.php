@@ -1,10 +1,7 @@
-<?php include('config/header.php'); ?>
-
-</body>
-
-</html>
 <?php
 session_start();
+require_once('config/functions.php');
+require_once('config/db.php');
 
 $erreur = '';
 $nom = '';
@@ -33,9 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($mdp != $mdp2) {
         $erreur = "Les mots de passe ne correspondent pas.";
     } else {
-        $mdp_chiffre = hash('sha256', $mdp);
+        $mdp_chiffre = password_hash($mdp, PASSWORD_DEFAULT);
 
-        require_once('config/db.php');
         $sql = "SELECT parent_email FROM parent WHERE parent_email = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);
@@ -48,12 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([$nom, $prenom, $email, $mdp_chiffre, $adresse_postale, $complement_adresse, $code_postal, $ville, $pays, $telephone]);
             $pdo = null;
-            $to = $email;
-            $subject = "Bienvenue sur The Pump Room - Inscription confirmée";
-            $message = "Bievenue";
-            mail($to, $subject, $message, $headers);
-            $_SESSION['client_email'] = $email;
-            $_SESSION['client_prenom'] = $prenom;
+            $_SESSION['parent_email'] = $email;
+            $_SESSION['parent_prenom'] = $prenom;
             $_SESSION['succes'] = "Bienvenue " . htmlspecialchars($prenom) . ". Inscription confirmée !";
             $destination = $_SESSION['apres_connexion'] ?? 'index.php';
             unset($_SESSION['apres_connexion']);
@@ -64,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 ?>
+<?php include('config/header.php'); ?>
 <main class="container mt-5 mb-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
