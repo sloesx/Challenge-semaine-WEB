@@ -18,7 +18,8 @@
                     </a>
                     <div class="menu">
                         <a class="menu-item" href="#">Profile</a>
-                        <hr class="menu-divider"><a class="menu-item" href="#">Sign out</a>
+                        <hr class="menu-divider"><a class="menu-item" href="connection.php">Se connecter</a>
+                        <hr class="menu-divider"><a class="menu-item" href="connection.php">Se déconnecter</a>
                     </div>
                 </div>
             </div>
