@@ -1,7 +1,6 @@
 <?php
 session_start();
 require_once('config/functions.php');
-require_once('config/db.php');
 
 $erreur = '';
 $nom = '';
@@ -30,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($mdp != $mdp2) {
         $erreur = "Les mots de passe ne correspondent pas.";
     } else {
-        $mdp_chiffre = password_hash($mdp, PASSWORD_DEFAULT);
-
+        $mdp_chiffre = hash('sha256', $mdp);
+        require_once('config/db.php');
         $sql = "SELECT parent_email FROM parent WHERE parent_email = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);

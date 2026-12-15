@@ -1,3 +1,9 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$page_en_cours = basename($_SERVER['PHP_SELF']);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,6 +15,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
@@ -16,9 +23,17 @@
         <div class="container">
             <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
                 <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-                    <li><a href="index.php" class="nav-link px-2 text-secondary">Accueil</a></li>
-                    <li><a href="jouets.php" class="nav-link px-2 text-white">Jouets</a></li>
-                    <li><a href="lettre.php" class="nav-link px-2 text-white">Lettre</a></li>
+                    <li><a href="index.php" class="nav-link px-2 text-secondary <?php if ($page_en_cours == 'index.php') {
+                        echo 'active';
+                    } ?>">Accueil</a>
+                    </li>
+                    <li><a href="jouets.php" class="nav-link px-2 text-white <?php if ($page_en_cours == 'jouets.php') {
+                        echo 'active';
+                    } ?>">Jouets</a></li>
+                    <li><a href=" lettre.php" class="nav-link px-2 text-white <?php if ($page_en_cours == 'lettre.php') {
+                        echo 'active';
+                    } ?>">Lettre</a>
+                    </li>
                 </ul>
                 <div class="dropdown text-end">
                     <a href="#" class="d-block text-decoration-none dropdown-toggle" data-bs-toggle="dropdown"
@@ -27,12 +42,23 @@
                             class="rounded-circle">
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="#">Profil</a></li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li><a class="dropdown-item" href="connexion.php">Se connecter</a></li>
-                        <li><a class="dropdown-item" href="deconnexion.php">Se déconnecter</a></li>
+                        <?php if (isset($_SESSION['parent_email'])) { ?>
+                            <li><a class="dropdown-item" href="#">Profil</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <a class="dropdown-item <?php if ($page_en_cours == 'deconnexion.php') {
+                                echo 'active';
+                            } ?>" href="deconnexion.php">Se déconnecter</a>
+                        <?php } else { ?>
+                            <li><a class="dropdown-item <?php if ($page_en_cours == 'inscription.php') {
+                                echo 'active';
+                            } ?>" href="inscription.php">S'inscrire</a></li>
+                            <li><a class="dropdown-item <?php if ($page_en_cours == 'connexion.php') {
+                                echo 'active';
+                            } ?>" href="connexion.php">Se connecter</a></li>
+                        <?php } ?>
                     </ul>
                 </div>
             </div>
