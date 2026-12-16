@@ -1,14 +1,28 @@
-<?php include('config/header.php'); ?>
-<?php require_once('config/db.php'); ?>
-
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>Accueil</title>
+</head>
+
 <body>
+    <?php include('config/header.php'); ?>
+
     <?php if (isset($_SESSION['succes'])) { ?>
         <div class="alert alert-success text-center mb-4 shadow-sm">
             <?php
-            echo $_SESSION['succes'];
+            echo htmlspecialchars($_SESSION['succes']);
             unset($_SESSION['succes']);
             ?>
         </div>

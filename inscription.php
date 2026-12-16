@@ -1,7 +1,6 @@
 <?php
 session_start();
 require_once('config/functions.php');
-require_once('config/db.php');
 
 $erreur = '';
 $nom = '';
@@ -30,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($mdp != $mdp2) {
         $erreur = "Les mots de passe ne correspondent pas.";
     } else {
-        $mdp_chiffre = password_hash($mdp, PASSWORD_DEFAULT);
-
+        $mdp_chiffre = hash('sha256', $mdp);
+        require_once('config/db.php');
         $sql = "SELECT parent_email FROM parent WHERE parent_email = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);
@@ -46,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo = null;
             $to = $email;
             $subject = "Bienvenue sur notre site! Inscription confirmée";
+            $headers = "From: noreply@exemple.com\r\nContent-Type: text/plain; charset=UTF-8";
             $message = "Bonjour " . $prenom . ",\n\n";
             mail($to, $subject, $message, $headers);
             $_SESSION['parent_email'] = $email;
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header vert-header">
                     <h2 class="h4 mb-0 text-center">Créer un compte</h2>
                 </div>
                 <div class="card-body p-4">
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <input required type="checkbox" class="form-check-input" id="cgu_check">
                             <label class="form-check-label" for="cgu_check">J'accepte les conditions générales</label>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Valider l'inscription</button>
+                        <button type="submit" class="btn vert-header w-100">Valider l'inscription</button>
                     </form>
                 </div>
             </div>

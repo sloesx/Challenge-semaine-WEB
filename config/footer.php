@@ -1,4 +1,5 @@
-<footer class="bg-dark text-white text-center py-3 mt-auto">
+<link rel="stylesheet" type="text/css" href="css/footer.css">
+<footer class="text-white text-center py-3 mt-auto footer-noel">
     <p class="mb-0">&copy; La BL du PN. Tous droits réservés.</p>
 </footer>
 </body>
