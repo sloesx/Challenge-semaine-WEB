@@ -36,23 +36,6 @@ if ($ref !== null) {
             header("Location: $retour");
             exit();
 
-        case 'plus':
-            if (isset($_SESSION['panier'][$ref])) {
-                $_SESSION['panier'][$ref]++;
-            }
-            header('Location: panier.php');
-            exit();
-
-        case 'moins':
-            if (isset($_SESSION['panier'][$ref])) {
-                $_SESSION['panier'][$ref]--;
-                if ($_SESSION['panier'][$ref] <= 0) {
-                    unset($_SESSION['panier'][$ref]);
-                }
-            }
-            header('Location: panier.php');
-            exit();
-
         case 'supprimer':
             if (isset($_SESSION['panier'][$ref])) {
                 unset($_SESSION['panier'][$ref]);
