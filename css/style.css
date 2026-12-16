@@ -1,5 +1,6 @@
 body {
   min-height: 100vh;
+  background-color: wheat;
 }
 
 footer {
@@ -8,25 +9,52 @@ footer {
 
 .hero {
   display: flex;
-  background-color: #0f3b2c;
-  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
   height: 500px;
-  flex-direction: column;
+  background-color: #0f3b2c;
   background-image: url("../img/fond-vert/fond-vert-neige-1920x1080.png");
-  padding-left: 50px;
+  padding: 0 300px;
 }
 
+.hero-contenu {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.hero-contenu h2 {
+  color: wheat;
+}
 .hero p {
   color: wheat;
-  font-size: 24px;
+  font-size: 22px;
+  max-width: 480px;
 }
 
 .boutonsindex {
   border-radius: 999px !important;
   margin-top: 20px;
+  font-weight: 500px;
+  font-size: 20px;
 }
 
-.hero h1 {
+.hero-contenu h1 {
+  font-size: 60px;
   color: wheat;
-  font-size: 50px;
+}
+
+.imghero {
+  width: 550px;
+  height: auto;
+  display: flex;
+  border-radius: 16px;
+}
+
+.dessousindex {
+  color: #0f3b2c;
+}
+
+.cardbox h5 {
+  color: #0f3b2c;
 }
