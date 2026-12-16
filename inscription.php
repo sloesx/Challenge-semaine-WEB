@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo = null;
             $to = $email;
             $subject = "Bienvenue sur notre site! Inscription confirmée";
+            $headers = "From: noreply@exemple.com\r\nContent-Type: text/plain; charset=UTF-8";
             $message = "Bonjour " . $prenom . ",\n\n";
             mail($to, $subject, $message, $headers);
             $_SESSION['parent_email'] = $email;

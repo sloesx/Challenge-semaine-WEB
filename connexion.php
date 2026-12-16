@@ -3,34 +3,28 @@ session_start();
 require_once('config/functions.php');
 
 $erreur = '';
-$succes = '';
+$succes = $_SESSION['succes'] ?? '';
 $email = '';
 if (isset($_SESSION['erreur'])) {
     $erreur = $_SESSION['erreur'];
-    unset($_SESSION['erreur']);
 }
-if (isset($_SESSION['succes'])) {
-    $succes = $_SESSION['succes'];
-    unset($_SESSION['succes']);
-}
+unset($_SESSION['erreur'], $_SESSION['succes']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['email'];
-    $pw_saisi = $_POST['password'];
+    $email = $_POST['email'] ?? '';
+    $pw_saisi = $_POST['password'] ?? '';
 
     if (empty($email) || empty($pw_saisi)) {
         $erreur = "Veuillez remplir tous les champs.";
     } else {
-        $mdp_chiffre = hash('sha256', $pw_saisi);
         require_once('config/db.php');
-        $sql = "SELECT * FROM parent WHERE parent_email = ? AND parent_mot_de_passe = ?";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$email, $mdp_chiffre]);
-        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt = $pdo->prepare("SELECT * FROM parent WHERE parent_email = ? AND parent_mot_de_passe = ?");
+        $stmt->execute([$email, hash('sha256', $pw_saisi)]);
+        $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (count($result) == 0) {
+        if (!$utilisateur) {
             $erreur = "Adresse email ou mot de passe incorrect.";
         } else {
-            $utilisateur = $result[0];
             $_SESSION['parent_email'] = $utilisateur['parent_email'];
             $_SESSION['parent_prenom'] = $utilisateur['parent_prenom'];
             $destination = $_SESSION['apres_connexion'] ?? 'index.php';
@@ -40,31 +34,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
-include('config/header.php');
 ?>
-<main class="container contenu-page my-5">
-    <h2 class="titre-section text-center mb-4">Se connecter</h2>
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card carte-formulaire shadow-sm">
-                <div class="card-body corps-carte p-4">
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <title>Connexion parent</title>
+</head>
+
+<body class="bg-lime">
+    <?php include('config/header.php'); ?>
+
+    <div class="modal modal-sheet position-static d-block bg-dark p-4 py-md-5" tabindex="-1" role="dialog"
+        id="modalSignin">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header p-5 pb-4 border-bottom-0">
+                    <h1 class="fw-bold mb-0 fs-2">Veuillez vous connecter</h1>
+                </div>
+                <div class="modal-body p-5 pt-0">
                     <?php if ($succes != '') { ?>
-                        <div class="alert alert-success text-center mb-3"><?php echo h($succes); ?></div>
+                        <div class="alert alert-success text-center"><?php echo h($succes); ?></div>
                     <?php } ?>
                     <?php if ($erreur != '') { ?>
-                        <div class="alert alert-danger text-center mb-3"><?php echo h($erreur); ?></div>
+                        <div class="alert alert-danger text-center"><?php echo h($erreur); ?></div>
                     <?php } ?>
-                    <form action="connexion.php" method="post">
-                        <div class="mb-3">
-                            <label for="email" class="form-label etiquette-champ">Email :</label>
-                            <input required type="email" class="form-control champ-saisie" name="email" id="email"
-                                placeholder="nom@exemple.com" value="<?php echo h($email); ?>">
+
+                    <form method="POST" action="connexion.php">
+                        <div class="form-floating mb-3">
+                            <input required type="email" name="email" class="form-control rounded-3" id="floatingInput"
+                                placeholder="name@example.com" value="<?php echo h($email); ?>">
+                            <label for="floatingInput">Adresse e-mail</label>
                         </div>
-                        <div class="mb-3">
-                            <label for="password" class="form-label etiquette-champ">Mot de Passe :</label>
-                            <input required type="password" class="form-control champ-saisie" name="password"
-                                id="password" placeholder="Entrez votre mot de passe">
+                        <div class="form-floating mb-3">
+                            <input required type="password" name="password" class="form-control rounded-3" id="password"
+                                placeholder="Mot de passe">
+                            <label for="password">Mot de passe</label>
                         </div>
                         <button type="submit" class="btn btn-primary bouton-envoyer w-100">Se connecter</button>
                         <a class="btn btn-link bouton-lien" href="mdp_oublie.php">Mot de passe oublié</a>
@@ -73,5 +84,8 @@ include('config/header.php');
             </div>
         </div>
     </div>
-</main>
-<?php include('config/footer.php'); ?>
+
+    <?php include('config/footer.php'); ?>
+</body>
+
+</html>
