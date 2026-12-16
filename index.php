@@ -12,6 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="style2.css">
     <script src="js/bootstrap.bundle.min.js"></script>
     <title>Accueil</title>
 </head>
@@ -43,6 +44,29 @@ if (session_status() === PHP_SESSION_NONE) {
             echo ", " . htmlspecialchars($_SESSION['parent_prenom']);
         } ?> !</h1>
     </header>
+    <div class="hero">
+        <h1>Compteur jusqu'à Noël</h1>
+        <div class="timebox">
+            <div class="time">
+                <h2 id="days">00</h2>
+                <p>Days</p>
+            </div>
+            <div class="time">
+                <h2 id="hours">00</h2>
+                <p>Hours</p>
+            </div>
+            <div class="time">
+                <h2 id="minutes">00</h2>
+                <p>Minutes</p>
+            </div>
+            <div class="time">
+                <h2 id="seconds">00</h2>
+                <p>Seconds</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 
     <?php include('config/footer.php'); ?>
 </body>

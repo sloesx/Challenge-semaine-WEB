@@ -42,3 +42,17 @@ footer {
   border-color: #1a5c45;
   color: white;
 }
+
+.btnajt {
+  align-items: center;
+  margin-left: 94px;
+}
+
+.btnajt2 {
+  align-items: center;
+  margin-left: 0px;
+}
+
+.detailcss {
+  margin-left: 94px;
+}

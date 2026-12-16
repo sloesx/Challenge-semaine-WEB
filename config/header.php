@@ -34,11 +34,28 @@ $page_en_cours = basename($_SERVER['PHP_SELF']);
                     } ?>">Lettre</a>
                     </li>
                 </ul>
+                <div class="text-end">
+                    <a href="panier.php" class="btn btn-outline-light me-2 position-relative">
+                        <img src="./img/icones/png/rouge/64/stocks.png" alt="Panier" width="24" height="24">
+                        <?php
+                        $total_articles = isset($_SESSION['panier']) ? array_sum($_SESSION['panier']) : 0;
+                        if ($total_articles > 0) {
+                            echo '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger>'
+                                . $total_articles . '</span>';
+                        }
+                        ?>
+                    </a>
+                </div>
                 <div class="dropdown text-end">
                     <a href="#" class="d-block text-decoration-none dropdown-toggle" data-bs-toggle="dropdown"
                         aria-expanded="false">
-                        <img src="./img/icones/png/default_pfp.png" alt="Profil" width="32" height="32"
-                            class="rounded-circle">
+                        <?php if (isset($_SESSION['parent_email'])) { ?>
+                            <img src="./img/icones/png/xmas_pfp.png" alt="Profil" width="32" height="32"
+                                class="rounded-circle">
+                        <?php } else { ?>
+                            <img src="./img/icones/png/default_pfp.png" alt="Profil" width="32" height="32"
+                                class="rounded-circle">
+                        <?php } ?>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <?php if (isset($_SESSION['parent_email'])) { ?>
