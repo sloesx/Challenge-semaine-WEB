@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header vert-header">
                     <h2 class="h4 mb-0 text-center">Créer un compte</h2>
                 </div>
                 <div class="card-body p-4">
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <input required type="checkbox" class="form-check-input" id="cgu_check">
                             <label class="form-check-label" for="cgu_check">J'accepte les conditions générales</label>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100">Valider l'inscription</button>
+                        <button type="submit" class="btn vert-header w-100">Valider l'inscription</button>
                     </form>
                 </div>
             </div>
