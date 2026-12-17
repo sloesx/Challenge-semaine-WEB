@@ -69,8 +69,8 @@ $result->execute($params);
     <div class="row liste-produits">
         <?php
         while ($produit = $result->fetch(PDO::FETCH_ASSOC)) {
-            ?>
-            <div class="col-md-4 mb-4">
+        ?>
+            <div class="col-md-4 mb-4 card-jouet">
                 <div class="card carte-produit h-100 shadow-sm"><a href="jouet.php?id=<?php echo $produit['jouet_id']; ?>">
                         <img src="<?php echo $produit['jouet_image']; ?>" class="card-img-top image-produit"
                             alt="<?php echo $produit['jouet_nom']; ?>"
@@ -103,7 +103,7 @@ $result->execute($params);
                     </div>
                 </div>
             </div>
-            <?php
+        <?php
         }
         ?>
     </div>
