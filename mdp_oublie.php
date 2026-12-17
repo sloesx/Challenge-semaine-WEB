@@ -1,5 +1,5 @@
 <?php include('config/header.php'); ?>
-<main class="container contenu-page my-5">
+<main class="footer2 container w-100 contenu-page my-5">
     <h2 class="titre-section text-center mb-4">Réinitialiser le mot de passe</h2>
     <div class="row justify-content-center">
         <div class="col-md-8">

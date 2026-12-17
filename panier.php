@@ -4,12 +4,12 @@ include('config/header.php');
 $panier = $_SESSION['panier'] ?? [];
 ?>
 
-<div class="container my-5">
-    <h2 class="mb-4">Votre Panier</h2>
+<div class="footer2 container w-100 my-5">
+    <h2 class="mb-4">Votre liste de Noël</h2>
 
     <?php if (empty($panier)): ?>
         <div class="alert alert-info">
-            Votre panier est vide. <a href="jouets.php">Retourner au catalogue</a>.
+            Votre liste de Noël est vide. <a href="jouets.php">Retourner au catalogue de jouets</a>.
         </div>
     <?php else: ?>
         <?php
