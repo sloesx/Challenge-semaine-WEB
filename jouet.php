@@ -49,7 +49,7 @@ $produit = $result[0];
                 <form action="panier_traitement.php" method="POST">
                     <input type="hidden" name="action" value="ajouter">
                     <input type="hidden" name="jouet_id" value="<?php echo $produit['jouet_id']; ?>">
-                    <button type="submit" class="btn btn-primary w-100">Ajouter</button>
+                    <button type="submit" class="btn btnajt btn-primary w-100">Ajouter</button>
                 </form>
                 <a href="jouets.php" class="btn btn-outline-secondary">&larr; Retour au catalogue</a>
             </div>

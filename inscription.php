@@ -50,7 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mail($to, $subject, $message, $headers);
             $_SESSION['parent_email'] = $email;
             $_SESSION['parent_prenom'] = $prenom;
-            $_SESSION['succes'] = "Bienvenue " . htmlspecialchars($prenom) . ". Inscription confirmée !";
             $destination = $_SESSION['apres_connexion'] ?? 'index.php';
             unset($_SESSION['apres_connexion']);
             header('Location: ' . $destination);

@@ -28,7 +28,7 @@ if ($tranche > 0) {
 $result = $pdo->prepare($sql);
 $result->execute($params);
 ?>
-<header class="entete-page bg-light p-5 text-center">
+<header class="entete-page p-5 text-center">
     <h1 class="titre-principal">Notre Catalogue</h1>
     <p class="sous-titre">Retrouvez tous nos jouets dans ce catalogue !</p>
 </header>
@@ -42,8 +42,10 @@ $result->execute($params);
             <select name="categorie" class="form-select">
                 <option value="0">Toutes les catégories</option>
                 <?php foreach ($categories as $c) { ?>
-                    <option value="<?php echo $c['categorie_id']; ?>" <?php if ($categorie == $c['categorie_id']) echo 'selected'; ?>>
-                        <?php echo htmlspecialchars($c['categorie_libelle']); ?></option>
+                    <option value="<?php echo $c['categorie_id']; ?>" <?php if ($categorie == $c['categorie_id'])
+                           echo 'selected'; ?>>
+                        <?php echo htmlspecialchars($c['categorie_libelle']); ?>
+                    </option>
                 <?php } ?>
             </select>
         </div>
@@ -51,8 +53,10 @@ $result->execute($params);
             <select name="tranche" class="form-select">
                 <option value="0">Tous les âges</option>
                 <?php foreach ($tranches as $t) { ?>
-                    <option value="<?php echo $t['tranche_id']; ?>" <?php if ($tranche == $t['tranche_id']) echo 'selected'; ?>>
-                        <?php echo htmlspecialchars($t['tranche_libelle']); ?></option>
+                    <option value="<?php echo $t['tranche_id']; ?>" <?php if ($tranche == $t['tranche_id'])
+                           echo 'selected'; ?>>
+                        <?php echo htmlspecialchars($t['tranche_libelle']); ?>
+                    </option>
                 <?php } ?>
             </select>
         </div>
@@ -69,8 +73,8 @@ $result->execute($params);
     <div class="row liste-produits">
         <?php
         while ($produit = $result->fetch(PDO::FETCH_ASSOC)) {
-        ?>
-            <div class="col-md-4 mb-4 card-jouet">
+            ?>
+            <div class="col-md-4 mb-4">
                 <div class="card carte-produit h-100 shadow-sm"><a href="jouet.php?id=<?php echo $produit['jouet_id']; ?>">
                         <img src="<?php echo $produit['jouet_image']; ?>" class="card-img-top image-produit"
                             alt="<?php echo $produit['jouet_nom']; ?>"
@@ -103,7 +107,7 @@ $result->execute($params);
                     </div>
                 </div>
             </div>
-        <?php
+            <?php
         }
         ?>
     </div>

@@ -2,3 +2,31 @@
   background-color: #0f3b2c;
   margin-bottom: 0px !important;
 }
+
+.header-noel .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.header-noel .nav-link:hover {
+  color: #fff;
+}
+
+.header-noel .nav-link.active {
+  color: #c0392b;
+  font-weight: 700;
+  border-bottom-color: #c0392b;
+}
+
+.header-noel .btn-panier.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #c0392b;
+}
+
+
+
+.dropdown-menu .dropdown-item.active {
+  background-color: #c0392b;
+  color: #fff;
+}
