@@ -6,9 +6,7 @@
 }
 
 .compteurnoel {
-  height: 100vh;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(background.jpg);
+  height: 25vh;
   background-size: cover;
   background-position: center;
   display: flex !important;
@@ -28,13 +26,20 @@ h1 {
   display: flex !important;
   gap: 90px;
   flex-direction: row !important;
+  margin-left: 200px;
 }
 
 .time {
   text-align: center;
+  color: #0f3b2c;
 }
 
 .time h2 {
   font-size: 5rem;
   font-weight: 100;
+  color: #0f3b2c;
+}
+
+.compteurnoel h1 {
+  color: #0f3b2c;
 }
