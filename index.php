@@ -46,13 +46,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="container">
                 <h2 class="text-center">Comment ça marche ?</h2>
                 <p class="text-center mb-5">Trois étapes, et les lutins s'occupent du reste.</p>
-
-                <header class="bg-light p-5 text-center">
-                    <h1>Bienvenue<?php if (isset($_SESSION['parent_prenom'])) {
-                        echo ", " . htmlspecialchars($_SESSION['parent_prenom']);
-                    } ?> !</h1>
-                </header>
-                <div class="hero">
+                <div class="compteurnoel">
                     <h1>Compteur jusqu'à Noël</h1>
                     <div class="timebox">
                         <div class="time">
