@@ -93,3 +93,24 @@ body:has(.footer2) {
   flex-direction: column;
   min-height: 100vh;
 }
+
+.card-jouet {
+  transition: all 0.3s ease;
+}
+
+.card-jouet:hover {
+  transform: scale(1.05);
+}
+
+.btnajt {
+  transition: all 0.3s ease;
+  background-color: #0f3b2c;
+}
+
+.btnajt:hover {
+  transform: scale(1.03);
+  background-color: #0f3b2c;
+}
+.btn-primary {
+  --bs-btn-border-color: #0f3b2c;
+}
