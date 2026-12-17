@@ -13,7 +13,10 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 }
 $id_jouet = intval($_GET['id']);
 require_once('config/db.php');
-$sql = "SELECT * FROM jouet WHERE jouet_id = ?";
+$sql = "SELECT * FROM jouet
+        JOIN categorie ON jouet.categorie_id = categorie.categorie_id
+        JOIN tranche_age ON jouet.tranche_id = tranche_age.tranche_id
+        WHERE jouet_id = ?";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$id_jouet]);
 $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -38,6 +41,9 @@ $produit = $result[0];
         </div>
         <div class="col-md-6 d-flex flex-column justify-content-center">
             <h1 class="mb-3"><?php echo $produit['jouet_nom']; ?></h1>
+            <p class="fw-bold">
+                <?php echo htmlspecialchars($produit['categorie_libelle'] . ' · ' . $produit['tranche_libelle']); ?>
+            </p>
             <p class="text-muted fs-5 mb-4"><?php echo $produit['jouet_description']; ?></p>
             <div class="d-inline-flex flex-column align-self-start gap-4">
                 <form action="panier_traitement.php" method="POST">

@@ -1,7 +1,8 @@
 <?php
 include('config/header.php');
 
-$panier = $_SESSION['panier'] ?? [];
+$panier = array_slice($_SESSION['panier'] ?? [], 0, 5, true);
+$_SESSION['panier'] = $panier;
 ?>
 
 <div class="footer2 container w-100 my-5">
@@ -42,7 +43,7 @@ $panier = $_SESSION['panier'] ?? [];
                         </td>
                         <td><?php echo $article['jouet_nom']; ?></td>
                         <td>
-                            <a href="panier_traitement.php?action=supprimer&article_ref=<?php echo $ref; ?>"
+                            <a href="panier_traitement.php?action=supprimer&jouet_id=<?php echo $ref; ?>"
                                 class="btn btn-sm btn-danger">Supprimer</a>
                         </td>
                     </tr>
@@ -52,7 +53,7 @@ $panier = $_SESSION['panier'] ?? [];
 
         <div class="d-flex justify-content-between mt-4">
             <a href="jouets.php" class="btn btn-secondary">Continuer à remplir le panier</a>
-            <a href="commande_etape1.php" class="btn btn-success">Panier fini</a>
+            <a href="lettre.php" class="btn btn-success">Panier fini</a>
         </div>
         <?php $pdo = null; ?>
     <?php endif; ?>
