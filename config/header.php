@@ -40,7 +40,7 @@ $page_en_cours = basename($_SERVER['PHP_SELF']);
                         <?php
                         $total_articles = isset($_SESSION['panier']) ? array_sum($_SESSION['panier']) : 0;
                         if ($total_articles > 0) {
-                            echo '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger>'
+                            echo '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">'
                                 . $total_articles . '</span>';
                         }
                         ?>
@@ -80,3 +80,11 @@ $page_en_cours = basename($_SERVER['PHP_SELF']);
             </div>
         </div>
     </header>
+    <?php if (isset($_SESSION['erreur_panier'])) { ?>
+        <div class="alert alert-warning text-center container">
+                <?php
+                echo htmlspecialchars($_SESSION['erreur_panier']);
+                unset($_SESSION['erreur_panier']);
+                ?>
+        </div>
+    <?php } ?>

@@ -68,7 +68,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     </div>
                 </div>
 
-                <script src="script.js"></script>
+                <script src="js/script.js"></script>
                 <div class="row row-cols-1 row-cols-md-3 g-4">
 
                     <div class="col">
