@@ -115,3 +115,15 @@ body:has(.footer2) {
 .btn-primary {
   --bs-btn-border-color: #0f3b2c;
 }
+
+.bouton-envoyer {
+  background-color: #0f3b2c;
+  border-color: #0f3b2c;
+  color: white;
+}
+
+.bouton-envoyer:hover {
+  background-color: #1a5c45;
+  border-color: #1a5c45;
+  color: white;
+}
