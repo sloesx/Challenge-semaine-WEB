@@ -31,6 +31,7 @@ $result->execute($params);
 <header class="entete-page p-5 text-center">
     <h1 class="titre-principal">Notre Catalogue</h1>
     <p class="sous-titre">Retrouvez tous nos jouets dans ce catalogue !</p>
+    <title>Catalogue</title>
 </header>
 <main class="footer2 container w-100 contenu-page my-5">
     <form method="GET" action="jouets.php" class="row g-2 mb-4">

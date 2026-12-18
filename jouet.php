@@ -30,6 +30,8 @@ if (count($result) === 0) {
 }
 $produit = $result[0];
 ?>
+<title>Détail jouet</title>
+</main>
 <main class="container my-5">
     <div class="row">
         <div class="col-md-6 mb-4 text-center">

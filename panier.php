@@ -4,7 +4,7 @@ include('config/header.php');
 $panier = array_slice($_SESSION['panier'] ?? [], 0, 5, true);
 $_SESSION['panier'] = $panier;
 ?>
-
+<title>Liste de Noël</title>
 <div class="footer2 container w-100 my-5">
     <h2 class="mb-4">Votre liste de Noël</h2>
 
