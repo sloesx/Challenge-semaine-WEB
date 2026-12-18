@@ -60,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 ?>
 <?php include('config/header.php'); ?>
+<title>Inscription parent</title>
 <main class="container mt-5 mb-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
