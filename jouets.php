@@ -44,7 +44,7 @@ $result->execute($params);
                 <option value="0">Toutes les catégories</option>
                 <?php foreach ($categories as $c) { ?>
                     <option value="<?php echo $c['categorie_id']; ?>" <?php if ($categorie == $c['categorie_id'])
-                           echo 'selected'; ?>>
+                                                                            echo 'selected'; ?>>
                         <?php echo htmlspecialchars($c['categorie_libelle']); ?>
                     </option>
                 <?php } ?>
@@ -55,7 +55,7 @@ $result->execute($params);
                 <option value="0">Tous les âges</option>
                 <?php foreach ($tranches as $t) { ?>
                     <option value="<?php echo $t['tranche_id']; ?>" <?php if ($tranche == $t['tranche_id'])
-                           echo 'selected'; ?>>
+                                                                        echo 'selected'; ?>>
                         <?php echo htmlspecialchars($t['tranche_libelle']); ?>
                     </option>
                 <?php } ?>
@@ -74,8 +74,8 @@ $result->execute($params);
     <div class="row liste-produits">
         <?php
         while ($produit = $result->fetch(PDO::FETCH_ASSOC)) {
-            ?>
-            <div class="col-md-4 mb-4">
+        ?>
+            <div class="col-md-4 mb-4 card-jouet">
                 <div class="card carte-produit h-100 shadow-sm"><a href="jouet.php?id=<?php echo $produit['jouet_id']; ?>">
                         <img src="<?php echo $produit['jouet_image']; ?>" class="card-img-top image-produit"
                             alt="<?php echo $produit['jouet_nom']; ?>"
@@ -108,7 +108,7 @@ $result->execute($params);
                     </div>
                 </div>
             </div>
-            <?php
+        <?php
         }
         ?>
     </div>
