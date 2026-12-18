@@ -51,8 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="footer2 bg-lime">
     <?php include('config/header.php'); ?>
 
-    <div class="modal modal-sheet position-static d-block bg-dark p-4 py-md-5 z-0" tabindex="-1" role="dialog"
-        id="modalSignin">
+    <div class="modal modal-sheet position-static d-block p-4 py-md-5 z-0" tabindex="-1" role="dialog" id="modalSignin">
         <div class="modal-dialog">
             <div class="modal-content rounded-4 shadow">
                 <div class="modal-header p-5 pb-4 border-bottom-0">
